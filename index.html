@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Per te ❤️</title>
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+
+body {
+    background: linear-gradient(#ffd6e7, #ffffff);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 40px;
+}
+
+h1 {
+    color: #ff4d88;
+}
+
+p {
+    font-size: 20px;
+}
+
+button {
+    display: block;
+    margin: 20px auto;
+    width: 280px;
+    padding: 15px;
+    border-radius: 20px;
+    border: none;
+    background: #ff6699;
+    color: white;
+    font-size: 18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>❤️ Un pezzetto di me ❤️</h1>
+
+<p>
+Anche se saremo lontani, questo piccolo spazio sarà con te.
+</p>
+
+<button onclick="apriMessaggio('mancanza')">
+❤️ Aprimi se ti manco
+</button>
+
+<button onclick="apriMessaggio('triste')">
+🌧️ Aprimi se sei triste
+</button>
+
+<button onclick="apriMessaggio('compleanno')">
+🎂 Aprimi il giorno del tuo compleanno
+</button>
+
+<div id="messaggio" style="margin-top:30px; font-size:22px;"></div>
+
+<script>
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+
+</script>
+
+<script>
+
+function apriMessaggio(tipo){
+
+let testo = "";
+
+if(tipo == "mancanza"){
+testo = "Se ti manco, ricordati che anche io sto pensando a te ❤️ Anche la distanza più lunga non cambia quello che provo.";
+}
+
+if(tipo == "triste"){
+testo = "Vorrei essere lì per abbracciarti. Per ora ti mando questo piccolo abbraccio attraverso queste parole 🤍";
+}
+
+if(tipo == "compleanno"){
+testo = "Buon compleanno amore mio 🎂❤️ Anche se oggi non sono lì con te, spero che tu senta tutto il mio amore.";
+}
+
+document.getElementById("messaggio").innerHTML = testo;
+
+}
+
+</script>
+
+</html>
